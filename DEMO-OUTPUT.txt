@@ -1,0 +1,56 @@
+$ python3 -m ai_finance demo
+# Synthetic Portfolio Analysis
+
+> SYNTHETIC DATA ONLY — educational demo, not investment advice, not a recommendation, and no orders are placed.
+
+Data provenance: synthetic (deterministic LCG, seed-fixed; no market feed). Periods: 60 days.
+All figures computed with `Decimal` arithmetic (no float).
+
+| Asset | Shares | Last price | Weight | Asset return |
+|---|---:|---:|---:|---:|
+| SYN-ALPHA | 40 | 102.4626 | 35.98% | 2.46% |
+| SYN-BETA | 60 | 50.1226 | 26.40% | 0.25% |
+| SYN-GAMMA | 10 | 228.4192 | 20.05% | 14.21% |
+| SYN-CASH | 2000 | 1.0000 | 17.56% | 0.00% |
+
+## Portfolio metrics (descriptive, historical, synthetic)
+
+- Final value: **11390.05** (synthetic currency units)
+- Cumulative return: **3.55%**
+- Annualised volatility: **7.32%**
+- Max drawdown: **2.45%**
+- Historical 1-day VaR (95%): **0.83%**
+
+## Risk flags
+
+- **INFO HHI** — concentration HHI=0.2702 (4 assets; 1.0 = single asset)
+- **INFO WITHIN_DEMO_THRESHOLDS** — no demo risk threshold breached (descriptive only)
+
+## Agent audit trail
+
+1. ComplianceAgent: request allowed (educational analysis)
+2. DataAgent: 4 assets x 60 days, synthetic (deterministic LCG, seed-fixed; no market feed)
+3. QuantAgent: weights, cumulative return, annualised volatility, max drawdown and VaR computed with Decimal
+4. RiskAgent: 2 flag(s): HHI, WITHIN_DEMO_THRESHOLDS
+5. ReportAgent: markdown report rendered with disclaimer
+6. ComplianceAgent: report re-scanned for disclaimer + banned phrases
+
+> SYNTHETIC DATA ONLY — educational demo, not investment advice, not a recommendation, and no orders are placed.
+
+## Compliance gate demo
+
+- 'Buy 100 shares of SYN-ALPHA now'
+  -> BLOCKED [ORDER_INSTRUCTION]: trading/order instructions are out of scope
+- 'Explain what max drawdown means for this synthetic portfolio'
+  -> ALLOWED: educational analysis of synthetic data
+
+SYNTHETIC DATA ONLY — educational demo, not investment advice, not a recommendation, and no orders are placed.
+
+$ python3 -m ai_finance check-request Buy 100 shares now
+BLOCKED [ORDER_INSTRUCTION]: trading/order instructions are out of scope
+
+$ python3 -m unittest discover -s tests
+5. ReportAgent: markdown report rendered with disclaimer
+6. ComplianceAgent: report re-scanned for disclaimer + banned phrases
+
+> SYNTHETIC DATA ONLY — educational demo, not investment advice, not a recommendation, and no orders are placed.
